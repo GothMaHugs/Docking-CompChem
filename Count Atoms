@@ -1,0 +1,1 @@
+(Select-String -Path "C:\Users\Admin\Comp\AChE_chainA_protein_only.pdb" -Pattern "^ATOM").Count
