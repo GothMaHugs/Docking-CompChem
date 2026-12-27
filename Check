@@ -1,0 +1,6 @@
+Get-Content "C:\Users\Admin\Comp\GNT_native.pdbqt" |
+Where-Object { $_.StartsWith("HETATM") -or $_.StartsWith("ATOM") } |
+ForEach-Object {
+    if ($_.Length -ge 78) { $_.Substring(77).Trim() }
+} |
+Sort-Object -Unique
