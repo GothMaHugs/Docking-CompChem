@@ -1,0 +1,9 @@
+To create protein only file
+$src = "C:\Users\Admin\Comp\4EY6_A.pdb"
+$dst = "C:\Users\Admin\Comp\AChE_chainA_protein_only.pdb"
+
+Get-Content $src | Where-Object {
+    $_.StartsWith("ATOM  ") -or $_.StartsWith("TER")
+} | Set-Content $dst
+
+"END" | Add-Content $dst
